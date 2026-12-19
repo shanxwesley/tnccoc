@@ -122,6 +122,18 @@ main>aside.strip .strip-canvas-wrap{height:100%}
   main>aside.strip .stage{flex:none}
   .strip canvas{height:auto;width:min(100%,360px)}
 }
+
+/* ===== bigger strip preview (laptop only) ===== */
+@media (min-width:821px){
+  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  main>.cam-card{grid-column:1;grid-row:1}
+  main>.settings{grid-column:1;grid-row:2;flex-direction:column;align-items:stretch;gap:10px}
+  main>.settings .filters{flex:none;width:100%}
+  main>aside.strip{grid-column:2;grid-row:1 / span 2;min-height:0}
+  main>aside.strip .stage{flex:1 1 auto;min-height:0;padding:4px 0 14px}
+  main>aside.strip .strip canvas,
+  main>aside.strip canvas#strip{height:clamp(320px,calc(100vh - 300px),1000px);width:auto;max-width:100%}
+}
 </style>
 </head>
 <body>
