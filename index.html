@@ -78,6 +78,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .btn.sm{padding:9px 16px;font-size:14px}
 #printd{width:min(760px,94vw);max-height:90dvh;overflow:auto}
 #printd .acts{flex-wrap:wrap;justify-content:flex-start;margin-top:12px}
+#printd .cutl input{width:auto;padding:0;margin:0;accent-color:var(--sel);flex:none}
+#printd .cutl{width:max-content}
+#printd .foot{position:sticky;bottom:0;margin:16px -24px -22px;padding:12px 24px;background:var(--card);border-top:2px solid var(--line);justify-content:flex-end}
+#printd .sheets canvas{max-width:280px}
+.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;max-width:780px;margin:18px auto 0}
+.occ button{padding:0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;box-shadow:0 3px 0 var(--line);font-size:13px}
+.occ .mo{background:var(--acc);color:var(--onacc);font:800 11px Nunito,sans-serif;letter-spacing:.14em;padding:5px 0}
+.occ .nm{padding:9px 6px 10px;font:800 13px/1.15 Nunito,sans-serif;flex:1;display:grid;place-items:center}
+.occ button[aria-pressed=true] .mo{background:var(--acc2);color:#241a05}
 .cutl{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-top:12px}
 .pth{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .pt{width:30px;height:98px;position:relative;border-radius:3px;overflow:hidden}
@@ -117,7 +126,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="stage" id="stage"><canvas id="strip" width="640" height="2100" aria-label="Your photo strip. Tap a photo to retake it."></canvas></div><input type="file" id="up1" accept="image/*">
 <div class="sws" id="sws"></div>
 <p class="hint" id="hint">Your strip builds here as you shoot.</p>
-<div class="row"><button class="btn gold" id="dl" disabled>Save strip</button><button class="btn alt" id="redo" disabled>Clear</button></div><div class="row pdfrow"><select id="pf" aria-label="Print layout"><option value="png">PNG · 4×6 sheet</option><option value="46" selected>PDF · 4×6 sheet</option><option value="a4">PDF · A4 page (2 × 4×6)</option></select><button class="btn alt" id="sh" disabled>Save print</button></div><div class="row pdfrow"><button class="btn alt" id="addp" disabled>Add to print</button><button class="btn alt" id="prb">Print layout (<span id="pn">0</span>)</button></div>
+<div class="row"><button class="btn gold" id="dl" disabled>Save strip</button><button class="btn alt" id="redo" disabled>Clear</button></div><div class="row pdfrow"><button class="btn alt" id="addp" disabled>Add to print</button><button class="btn alt" id="prb">Print layout (<span id="pn">0</span>)</button></div>
 </aside>
 </main>
 <section class="card" id="galw" hidden style="margin-top:22px"><h2 style="margin-top:0">Saved this session</h2><div id="gal"></div></section>
@@ -128,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="acts"><button class="btn alt sm" id="pupb">Upload strips</button><input type="file" id="pup" accept="image/*" multiple><button class="btn alt sm" id="pclr" disabled>Clear</button><button class="btn gold sm" id="ppdf" disabled>Save PDF</button></div>
 <label class="cutl"><input type="checkbox" id="cuts" checked> Cut lines</label>
 <p id="pinfo" style="margin-top:10px">No strips yet.</p><div class="pth" id="pth"></div><div class="sheets" id="sheets"></div>
-<div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn gold sm" id="pdone">Done</button></div>
+<div class="acts foot"><button class="btn gold sm" id="pdone">Done</button></div>
 </div></dialog>
 <dialog id="setd"><div class="dc">
 <h2>Strip text</h2>
@@ -173,7 +182,11 @@ styles:[["Pop pink","#ffe1ec","#ff3d7f","#1a1a2e","confetti"],["Electric","#1f35
 {id:"thanksgiving",name:"Thanksgiving",glyph:"❦",sub:"Grateful hearts · four cuts of thanks",
 site:{bg:"#f8efe2",ink:"#3a2412",soft:"#8a6a4a",card:"#fffaf2",line:"#ecd9bd",acc:"#c2692a",acc2:"#d9a441",sel:"#7a3b12",onacc:"#fff"},
 txt:["Happy Thanksgiving","TNCCOC Calawis","2027"],
-styles:[["Harvest cream","#f8efe2","#c2692a","#3a2412","leaves"],["Burnt orange","#c2692a","#fff1d6","#fff8ec","leaves"],["Forest","#2c3e2a","#e2a64a","#f6efe0","leaves"],["Plain ivory","#f8f1e4","#8a4b1c","#3a2412"],["Wheat","#f1dfb6","#7a3b12","#3a2412","leaves"]]}];
+styles:[["Harvest cream","#f8efe2","#c2692a","#3a2412","leaves"],["Burnt orange","#c2692a","#fff1d6","#fff8ec","leaves"],["Forest","#2c3e2a","#e2a64a","#f6efe0","leaves"],["Plain ivory","#f8f1e4","#8a4b1c","#3a2412"],["Wheat","#f1dfb6","#7a3b12","#3a2412","leaves"]]},
+{id:"plain",name:"Plain",glyph:"◦",sub:"Simple & minimal · four cuts, no theme",
+site:{bg:"#f4f4f1",ink:"#1f1f1f",soft:"#737373",card:"#ffffff",line:"#e3e3de",acc:"#222222",acc2:"#c9c9c2",sel:"#222222",onacc:"#ffffff"},
+txt:["Photobooth","TNCCOC Calawis",""],
+styles:[["White","#ffffff","#222222","#222222"],["Cream","#f6f1e7","#3a3a3a","#2a2a2a"],["Sage","#dfe8dc","#2f4a3a","#1f2a24"],["Blush","#fbe3e1","#7a2f3a","#3a1a26"],["Sky","#dcebf8","#1b2f63","#16224a"],["Charcoal","#2b2b2e","#f1f1f1","#f4f4f4"],["Black","#0d0d10","#e8e8e8","#f4f4f4"]]}];
 let store={};try{store=JSON.parse(localStorage.getItem("tnccoc-booth")||"{}")}catch(_){}
 const persist=()=>{try{localStorage.setItem("tnccoc-booth",JSON.stringify(store))}catch(_){}};
 let oi=OCC[+store.occ]?+store.occ:0,cur=2,raw=[],busy=false,sel=-1,NP=4,TM=5,snd=true,L=["","",""];
@@ -222,6 +235,7 @@ if(o==="valentines"){heart(x,y,12);sc.globalAlpha=.6;heart(x+f*22,y-24,7);heart(
 else if(o==="couples"){sc.fillStyle=GD;star(x,y,14);star(x+f*20,y-22,7);star(x-f*2,y-38,5)}
 else if(o==="church"){sc.fillStyle=GD;cross(x,y,34);sc.globalAlpha=.7;star(x+f*22,y-24,6)}
 else if(o==="youth"){sc.fillStyle=GD;star(x,y,15);sc.fillStyle=sAcc;sc.beginPath();sc.arc(x+f*22,y-22,6,0,7);sc.fill();star(x-f*4,y-40,6)}
+else if(o==="plain"){}
 else{leaf(x-f*10,y,f>0?-.9:Math.PI+.9,34,"#c2692a");leaf(x,y+2,f>0?-.4:Math.PI+.4,30,"#d9a441")}
 sc.restore()}}
 function head(){const wd=L[0].trim().split(/\s+/),two=wd.length>1,sm=two?wd[0].toUpperCase():"",big=two?wd.slice(1).join(" "):L[0];sc.textAlign="center";side();
@@ -237,6 +251,7 @@ function emblem(cx,cy){
   else if(o==="couples"){sc.fillStyle=GD;star(cx,cy,16);star(cx-32,cy+4,7);star(cx+32,cy+4,7)}
   else if(o==="church"){sc.fillStyle=GD;cross(cx,cy,46)}
   else if(o==="youth"){star(cx,cy,18);sc.fillStyle=GD;star(cx-34,cy+4,9);star(cx+34,cy+4,9)}
+  else if(o==="plain"){sc.fillStyle=GD;star(cx,cy,10)}
   else{leaf(cx,cy+8,-.9,38,"#c2692a");leaf(cx,cy+8,-2.24,38,"#d9a441")}
   sc.restore()}
 function footer(){
@@ -374,10 +389,13 @@ st().s=k;persist();document.querySelectorAll(".sw").forEach((x,j)=>x.setAttribut
 function setOcc(i){oi=i;const o=OCC[i];store.occ=i;
 for(const[k,v]of Object.entries(o.site))document.documentElement.style.setProperty("--"+k,v);
 document.title="TNCCOC Photobooth · "+o.name;$("#sub").textContent=o.sub;document.querySelectorAll(".spark").forEach(e=>e.textContent=o.glyph);
-document.querySelectorAll("#occ button").forEach((b,k)=>b.setAttribute("aria-pressed",k==i));
+document.querySelectorAll("#occ button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
 $("#sws").innerHTML="";o.styles.forEach((S,k)=>{const b=document.createElement("button");b.className="sw";b.style.background=`linear-gradient(135deg,${S[1]} 50%,${S[2]} 50%)`;b.title=S[0];b.setAttribute("aria-label",S[0]+" strip style");b.onclick=()=>setStyle(k);$("#sws").appendChild(b)});
 L=(st().t||o.txt).slice();setStyle(st().s||0)}
-OCC.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o.name;b.onclick=()=>setOcc(i);$("#occ").appendChild(b)});
+/* occasions laid out like a calendar: tear-off page tiles in year order */
+const CAL=[["plain","EVERYDAY"],["valentines","FEB 14"],["couples","ANY DAY"],["church","ANY DAY"],["youth","ANY DAY"],["thanksgiving","NOV"],["christmas","DEC 25"]];
+CAL.forEach(([id,when])=>{const i=OCC.findIndex(o=>o.id===id),b=document.createElement("button");b.dataset.i=i;
+b.innerHTML=`<span class="mo">${when}</span><span class="nm">${OCC[i].name}</span>`;b.onclick=()=>setOcc(i);$("#occ").appendChild(b)});
 function css(f){return `brightness(${f.bri}) contrast(${f.con}) saturate(${f.sat}) grayscale(${f.g}) sepia(${f.s})`}
 function setFilter(i){cur=i;const f=FILTERS[i];vid.style.filter=css(f);$("#tint").style.background=f.t?`rgba(${f.t[0]},${f.t[1]},${f.t[2]},${f.t[3]})`:"none";document.querySelectorAll(".chip").forEach((b,k)=>b.setAttribute("aria-pressed",k==i));draw()}
 $("#chips").innerHTML=FILTERS.map((f,i)=>`<button class="chip" data-i="${i}"><i style="background:${f.c}"></i>${f.n}</button>`).join("");
@@ -391,7 +409,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function dots(n){$("#dots").innerHTML=Array.from({length:NP},(_,i)=>`<b class="${i<n?"d":""}"></b>`).join("")}
 function done(){
   const n=raw.slice(0,NP).filter(Boolean).length;dots(n);
-  for(const id of["#dl","#sh","#redo","#addp"])$(id).disabled=!n||busy;
+  for(const id of["#dl","#redo","#addp"])$(id).disabled=!n||busy;
   $("#go").textContent=n===0?"Start photos":n<NP?"Fill empty slots":"Retake all";
   $("#hint").textContent=!vid.videoWidth&&n===0?"Camera is off. Click a slot on the strip to upload a photo.":n==NP?"Looking good! Tap a photo to retake it, or save.":n?`${n} of ${NP} done. Tap an empty slot to shoot it.`:"Your strip builds here as you shoot."}
 function grab(){const c=document.createElement("canvas");c.width=800;c.height=600;const x=c.getContext("2d"),vw=vid.videoWidth,vh=vid.videoHeight,k=Math.max(800/vw,600/vh),w=vw*k,h=vh*k;x.translate(800,0);x.scale(-1,1);x.drawImage(vid,(800-w)/2,(600-h)/2,w,h);return c}
@@ -558,16 +576,6 @@ $("#ppdf").onclick=async e=>{
     const b=await makePdf(cvs,595.28,841.89);
     await out(b,"TNCCOC-print-layout-"+stamp()+".pdf");
   }finally{btn.disabled=!plist.length;btn.textContent=old}
-};
-$("#sh").onclick=async()=>{
-  const f=$("#pf").value,ts=stamp();
-  if(f==="png"){
-    const b=await new Promise(r=>sheetCanvas().toBlob(r,"image/png"));
-    await out(b,"TNCCOC-4x6-sheet-"+ts+".png");return;
-  }
-  const a4=f==="a4",cv=a4?a4Canvas():sheetCanvas();
-  const b=await makePdf([cv],a4?595.28:288,a4?841.89:432);
-  await out(b,"TNCCOC-"+(a4?"A4":"4x6")+"-"+ts+".pdf");
 };
 const sd=$("#setd");
 function saveT(){st().t=L.slice();persist();draw()}
